@@ -1,0 +1,29 @@
+@use 'sass:color';
+@use 'sass:map';
+@use './dict-tag.module.scss' as *;
+
+.el-tag {
+  @each $type, $color in $colorTypes {
+    $color: map.get($colorTypes, $type);
+    &.is-#{$type} {
+      --el-tag-bg-color: #{color.mix(#fff, $color, 90%)};
+      --el-tag-border-color: #{color.mix(#fff, $color, 80%)};
+      --el-tag-text-color: #{$color};
+      --el-tag-hover-color: #{color.mix(#fff, $color, 85%)};
+    }
+  }
+
+  @each $type, $color in $colorMap {
+    $color: map.get($colorMap, $type);
+    &.is-#{$type} {
+      --el-tag-bg-color: #{map.get($color, bg)};
+      --el-tag-border-color: #{map.get($color, border)};
+      --el-tag-text-color: #{map.get($color, text)};
+      --el-tag-hover-color: #{map.get($color, hover)};
+    }
+  }
+
+  &:hover {
+    background-color: var(--el-tag-hover-color);
+  }
+}

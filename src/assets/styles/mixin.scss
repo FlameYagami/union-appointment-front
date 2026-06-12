@@ -1,0 +1,148 @@
+@use 'sass:color';
+@use 'variables/variables.scss' as *;
+
+@mixin clearfix {
+  &::after {
+    display: table;
+    clear: both;
+    content: '';
+  }
+}
+
+@mixin relative {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+@mixin pct($pct) {
+  position: relative;
+  width: #{$pct};
+  margin: 0 auto;
+}
+
+@mixin empty-text-tip {
+  font-size: 14px;
+  color: #ccc;
+  text-align: center;
+}
+
+@mixin triangle($width, $height, $color, $direction) {
+  $width: $width/2;
+  $color-border-style: $height solid $color;
+  $transparent-border-style: $width solid transparent;
+
+  width: 0;
+  height: 0;
+
+  @if $direction==up {
+    border-right: $transparent-border-style;
+    border-bottom: $color-border-style;
+    border-left: $transparent-border-style;
+  } @else if $direction==right {
+    border-top: $transparent-border-style;
+    border-bottom: $transparent-border-style;
+    border-left: $color-border-style;
+  } @else if $direction==down {
+    border-top: $color-border-style;
+    border-right: $transparent-border-style;
+    border-left: $transparent-border-style;
+  } @else if $direction==left {
+    border-top: $transparent-border-style;
+    border-right: $color-border-style;
+    border-bottom: $transparent-border-style;
+  }
+}
+
+@mixin scroll-wrapper-padding {
+  padding: $base-gap-lg 0 $base-gap-lg $base-gap-lg;
+
+  & > .scroll-inner {
+    padding-right: calc($base-gap-lg - $scrollbar-width);
+  }
+}
+
+@mixin base-scrollbar {
+  &::-webkit-scrollbar {
+    width: $scrollbar-width;
+    height: $scrollbar-width;
+  }
+
+  /* 滚动的滑块 */
+  &::-webkit-scrollbar-thumb {
+    background-color: color.mix($base-color-white, $base-menu-background, 60%);
+    border-radius: 10px;
+    box-shadow: inset 0 0 6px color.mix($base-color-white, $base-menu-background, 60%);
+
+    &:hover {
+      background-color: color.mix($base-color-white, $base-menu-background, 50%);
+    }
+  }
+
+  /* 滚动条的轨道（里面装有Thumb） */
+  ::-webkit-scrollbar-track {
+    border-radius: 10px;
+    box-shadow: inset 0 0 6px color.mix($base-color-white, $base-menu-background, 60%);
+  }
+
+  /* 滚动条的轨道的两端按钮，允许通过点击微调小方块的位置 */
+  // ::-webkit-scrollbar-button {
+  //   border-radius: calc($scrollbar-width / 2);
+  // }
+
+  /* 内层轨道，滚动条中间部分（除去） */
+  // ::-webkit-scrollbar-track-piece{}
+
+  /*  边角，即两个滚动条的交汇处 */
+  // ::-webkit-scrollbar-corner{}
+
+  /*  两个滚动条的交汇处上用于通过拖动调整元素大小的小控件 */
+  // ::-webkit-resizer{}
+}
+
+@mixin dropdown-animation {
+  transition: rotate 0.5s;
+  rotate: 180deg;
+}
+
+/* 开发时测试布局的样式 */
+@mixin test-bg($color) {
+  background-color: color.mix(#fff, $color, 90%);
+  box-shadow: 0 0 0 1px $color inset;
+  background-clip: content-box;
+}
+
+/* 数字框单位统一样式 */
+@mixin input-number-has-unit {
+  &:has(.el-input-number + .unit) {
+    .el-form-item__content {
+      & > div {
+        flex: 1;
+        width: auto;
+      }
+
+      .unit {
+        padding: 0 $base-gap-mini;
+        font-weight: 700;
+        color: $base-color-text-regular;
+      }
+    }
+  }
+}
+
+@mixin dialog-table-style {
+  .el-dialog__body {
+    .el-table__inner-wrapper {
+      .el-table__body-wrapper {
+        $table-max-height: calc(var(--dialog-body-max-height) - 48px - var(--scroll-vertical-gap) * 2);
+
+        max-height: calc($table-max-height - 40px);
+
+        .el-scrollbar,
+        .el-scrollbar__wrap {
+          max-height: inherit;
+        }
+      }
+    }
+  }
+}

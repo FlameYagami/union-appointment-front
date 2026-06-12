@@ -1,0 +1,44 @@
+@use 'sass:color';
+@use '@/assets/styles/main.scss' as *;
+
+$base-color-primary: #1890ff;
+// $base-color-success: #13CE66;
+$base-color-success: #67c23a;
+$base-color-warning: #ffba00;
+// $base-color-danger: #FF4D4F;
+$base-color-danger: #f56c6c;
+$base-color-error: #ff4d4f;
+$base-color-transition: #77e19d;
+
+:export {
+  vab-border-radius-base: 2.5px;
+  vab-color-black: $base-color-black;
+  vab-color-danger: $base-color-danger;
+  vab-color-danger-light: color.mix($base-color-white, $base-color-danger, 80%);
+  vab-color-danger-lighter: color.mix($base-color-white, $base-color-danger, 90%);
+  vab-color-error: $base-color-error;
+  vab-color-error-light: color.mix($base-color-white, $base-color-error, 80%);
+  vab-color-error-lighter: color.mix($base-color-white, $base-color-error, 90%);
+  vab-color-grey: $base-color-grey;
+  vab-color-info: $base-color-text-secondary;
+  vab-color-info-light: color.mix($base-color-white, $base-color-text-secondary, 80%);
+  vab-color-info-lighter: color.mix($base-color-white, $base-color-text-secondary, 90%);
+  vab-color-primary: $base-color-primary;
+  vab-color-primary-light-1: color.mix($base-color-white, $base-color-primary, 10%);
+  vab-color-primary-light-2: color.mix($base-color-white, $base-color-primary, 20%);
+  vab-color-primary-light-3: color.mix($base-color-white, $base-color-primary, 30%);
+  vab-color-primary-light-4: color.mix($base-color-white, $base-color-primary, 40%);
+  vab-color-primary-light-5: color.mix($base-color-white, $base-color-primary, 50%);
+  vab-color-primary-light-6: color.mix($base-color-white, $base-color-primary, 60%);
+  vab-color-primary-light-7: color.mix($base-color-white, $base-color-primary, 70%);
+  vab-color-primary-light-8: color.mix($base-color-white, $base-color-primary, 80%);
+  vab-color-primary-light-9: color.mix($base-color-white, $base-color-primary, 90%);
+  vab-color-success: $base-color-success;
+  vab-color-success-light: color.mix($base-color-white, $base-color-success, 80%);
+  vab-color-success-lighter: color.mix($base-color-white, $base-color-success, 90%);
+  vab-color-transition: $base-color-transition;
+  vab-color-warning: $base-color-warning;
+  vab-color-warning-light: color.mix($base-color-white, $base-color-warning, 80%);
+  vab-color-warning-lighter: color.mix($base-color-white, $base-color-warning, 90%);
+  vab-left-menu-width: $base-left-menu-width;
+}

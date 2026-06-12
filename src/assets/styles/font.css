@@ -1,0 +1,9 @@
+@font-face {
+  font-family: YouSheBiaoTiHei;
+  src: url('@/assets/font/YouSheBiaoTiHei.ttf');
+}
+
+@font-face {
+  font-family: CN-Bold;
+  src: url('@/assets/font/CN-Bold.otf');
+}

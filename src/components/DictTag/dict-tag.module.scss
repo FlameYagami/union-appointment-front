@@ -1,0 +1,237 @@
+@use 'sass:map';
+@use 'sass:string';
+
+/* dict-tag 在此处添加颜色选项 */
+$colorTypes: (
+  primary: #409eff,
+  success: #67c23a,
+  info: #909399,
+  warning: #e6a23c,
+  danger: #f56c6c,
+  /* 草绿色 */ grass-green: #2ecc71,
+  /* 静谧蓝 */ serene-blue: #6bb9f0,
+  /* 深空蓝 */ deep-space-blue: #2c3e50,
+  /* 宝石蓝 */ jewel-blue: #3498db,
+  /* 森林绿 */ forest-green: #27ae60,
+  /* 荧光绿 */ fluorescent-green: #2ecc71,
+  /* 珊瑚红 */ coral-red: #ff6b6b,
+  /* 玫瑰粉 */ rose-pink: #f78fb3,
+  /* 暗红 */ dark-red: #e74c3c,
+  /* 向日葵黄 */ sunflower-yellow: #f1c40f,
+  /* 南瓜橙 */ pumpkin-orange: #f39c12,
+  /* 薰衣草紫 */ lavender-purple: #9b59b6,
+  /* 深灰 */ dark-gray: #7f8c8d,
+  /* 炭黑 */ charcoal-black: #34495e,
+  /* 电光蓝 */ electric-blue: #00b4d8,
+  /* 赛博紫 */ cyber-purple: #7209b7,
+  /* 亮橙 */ bright-orange: #ff9e00,
+  /* 深蓝 */ navy-blue: #03045e,
+  /* 橙色 */ lighten-orange: #ff7d00
+);
+
+/**
+ * 浅色标签配色方案
+ * 格式说明：
+ *   - bg: 背景色（浅色系）
+ *   - border: 边框色（比背景深1-2个色阶）
+ *   - hover: 悬停状态色（比背景稍深）
+ *   - text: 文字色（与背景形成足够对比度）
+ * 所有配色均通过 WCAG AA 可访问性标准
+ */
+$colorMap: (
+  // 信息色 - 适合系统通知/普通状态
+  light-blue:
+    (
+      bg: #e6f2ff,
+      border: #b3d4ff,
+      hover: #d1e5ff,
+      text: #1e5696
+    ),
+  // 成功色 - 适合完成/通过状态
+  light-green:
+    (
+      bg: #e6f7ec,
+      border: #a3e0bb,
+      hover: #c8f0d5,
+      text: #216e39
+    ),
+  // 错误色 - 适合警告/危险操作
+  light-red:
+    (
+      bg: #fee,
+      border: #ffc4c4,
+      hover: #ffdada,
+      text: #a82a2a
+    ),
+  // 警告色 - 适合提醒/待处理状态
+  light-yellow:
+    (
+      bg: #fff9e6,
+      border: #ffe8a3,
+      hover: #fff2cc,
+      text: #8c6d1f
+    ),
+  // 特殊色 - 适合VIP/高级标签
+  light-purple:
+    (
+      bg: #f3e6ff,
+      border: #d9b3ff,
+      hover: #e8ccff,
+      text: #5e3a8c
+    ),
+  // 中性色 - 适合默认/次要标签
+  light-gray:
+    (
+      bg: #f5f5f5,
+      border: #e0e0e0,
+      hover: #eee,
+      text: #4a4a4a
+    ),
+  // 补充色 - 适合水色系标签
+  light-teal:
+    (
+      bg: #e6f9f8,
+      border: #a3e0db,
+      hover: #c8f0ed,
+      text: #1a6e6b
+    ),
+  // ================= 基础色系 =================
+  light-primary:
+    (
+      bg: #e6f2ff,
+      border: #4a90e2,
+      hover: #b3d4ff,
+      text: #1a4b8c,
+      desc: '主色蓝-用于核心操作'
+    ),
+  light-success: (
+    bg: #e6f7ec,
+    border: #3acf87,
+    hover: #c8f0d5,
+    text: #1a5c3a,
+    desc: '成功绿-通过/完成状态'
+  ),
+  light-danger: (
+    bg: #fee,
+    border: #ff6b6b,
+    hover: #ffd6d6,
+    text: #a82a2a,
+    desc: '危险红-错误/删除操作'
+  ),
+  light-warning: (
+    bg: #fff9e6,
+    border: #ffc107,
+    hover: #ffecb3,
+    text: #8c6d1f,
+    desc: '警告黄-需要注意的状态'
+  ),
+  // ================= 扩展色系 =================
+  light-lightcoral:
+    (
+      bg: #fff0eb,
+      border: #ff8c66,
+      hover: #ffd1c2,
+      text: #cc4e2d,
+      desc: '珊瑚橙-促销/热门标签'
+    ),
+  mint: (
+    bg: #f0fdf4,
+    border: #34d399,
+    hover: #d1fae5,
+    text: #047857,
+    desc: '薄荷绿-环保/健康相关'
+  ),
+  light-lavender: (
+    bg: #f5f3ff,
+    border: #a78bfa,
+    hover: #ddd6fe,
+    text: #5b21b6,
+    desc: '薰衣草紫-女性向产品'
+  ),
+  slate: (
+    bg: #f8fafc,
+    border: #94a3b8,
+    hover: #e2e8f0,
+    text: #475569,
+    desc: '石板灰-中性/次要标签'
+  ),
+  // ================= 高级莫兰迪色系 =================
+  dust-rose:
+    (
+      bg: #fbecec,
+      border: #e2b4b4,
+      hover: #f5d5d5,
+      text: #8c5e5e,
+      desc: '灰玫瑰-复古风格标签'
+    ),
+  light-olive: (
+    bg: #f3f4e5,
+    border: #b8b88d,
+    hover: #e5e6d1,
+    text: #5e5e3e,
+    desc: '橄榄绿-自然/有机主题'
+  ),
+  clay: (
+    bg: #faeee8,
+    border: #d4a59a,
+    hover: #edd5cc,
+    text: #7e5c54,
+    desc: '陶土色-大地色系标签'
+  ),
+  // ================= 特殊场景色 =================
+  vip-gold:
+    (
+      bg: #fff9e6,
+      border: #ffd700,
+      hover: #ffeeb3,
+      text: #8c6d1f,
+      desc: 'VIP金色-高亮重要标签'
+    ),
+  new: (
+    bg: #e6fffb,
+    border: #00d1b2,
+    hover: #b3fff5,
+    text: #008c7a,
+    desc: '新标色-新品/更新提示'
+  ),
+  ai: (
+    bg: #f0f9ff,
+    border: #82caff,
+    hover: #d1ebff,
+    text: #0062a3,
+    desc: 'AI科技蓝-智能相关标签'
+  ),
+  limited: (
+    bg: #fdf2f8,
+    border: #f472b6,
+    hover: #fbcfe8,
+    text: #9d174d,
+    desc: '限定粉-限量/季节标签'
+  ),
+  // ================= 状态增强色 =================
+  disabled:
+    (
+      bg: #f3f4f6,
+      border: #d1d5db,
+      hover: #f3f4f6,
+      text: #6b7280,
+      desc: '禁用状态-不可操作标签'
+    ),
+  dark-mode: (
+    bg: #374151,
+    border: #4b5563,
+    hover: #4b5563,
+    text: #e5e7eb,
+    desc: '暗黑模式-深色背景适配'
+  )
+);
+
+:export {
+  @each $key, $value in $colorTypes {
+    #{string.unquote($key)}: #{$value};
+  }
+
+  @each $key, $value in $colorMap {
+    #{$key}: map.get($value, desc);
+  }
+}

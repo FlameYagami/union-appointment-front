@@ -1,0 +1,36 @@
+# 忽略目录
+node_modules/
+dist/
+bin/
+.idea/
+.vscode/
+.git/
+.svn/
+.hg/
+
+# 忽略特定文件
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# 忽略特定类型文件
+*.log
+*.md
+*.svg
+
+# 忽略特定路径文件
+public/
+file-server/code-generation/template/
+src/assets/401_images/
+src/assets/404_images/
+src/assets/images/
+src/assets/font/
+src/assets/icon/
+src/assets/echarts-map/
+src/lib/
+src/views/tool/gen/generation.config.js
+
+__tests__/
+__mocks__/
+*.test.js
+*.spec.js

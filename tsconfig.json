@@ -1,0 +1,57 @@
+{
+  "compilerOptions": {
+    "typeRoots": ["./node_modules/@types", "./types"],
+    // 核心：让 .vue 的 script 自动视为 TS，避免 Promise.all 报错
+    "allowJs": true,
+    /* 可选：是否检查 JS 文件的类型 */
+    "checkJs": false,
+
+    // 基础配置（Vite + ESNext）
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+
+    // Vue / Vite 必备
+    "jsx": "preserve",
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment",
+    "jsxImportSource": "vue",
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+
+    // 类型安全
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
+    // 前端类型库
+    "lib": ["ESNext", "DOM"],
+
+    // 全局类型
+    "types": ["vite/client", "vue", "element-plus/global", "node"],
+
+    // 路径别名
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+
+    // 输出目录（不会实际输出，因为 noEmit）
+    "outDir": "./dist",
+
+    // Vue 推荐
+    "noEmit": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.js",
+    "src/**/*.jsx",
+    "src/**/*.vue",
+    "src/**/*.d.ts",
+    "src/auto-imports.d.ts",
+    "src/components.d.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

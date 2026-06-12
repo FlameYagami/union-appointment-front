@@ -1,0 +1,113 @@
+@use '@/assets/styles/main.scss' as *;
+
+/**
+ * @description 菜单背景
+ */
+
+body.vab-background > #app {
+  $base-menu-background: url('@/assets/images/theme_images/background-1.png') no-repeat;
+
+  @mixin container {
+    color: $base-color-white !important;
+    background: $base-menu-background !important;
+    background-size: auto 100% !important;
+  }
+
+  @mixin transparent {
+    color: $base-color-white !important;
+    background: transparent !important;
+  }
+
+  @mixin active {
+    span {
+      color: $base-color-white !important;
+    }
+
+    &:hover {
+      color: $base-color-white !important;
+      background-color: rgb(0, 0, 0, 30%) !important;
+    }
+
+    &.is-active {
+      color: $base-color-white !important;
+      background-color: rgb(0, 0, 0, 30%) !important;
+    }
+  }
+
+  .vab-side-bar:not(.is-collapse),
+  .comprehensive-bar-container {
+    @include container;
+
+    .el-menu {
+      @include transparent;
+
+      .el-menu-item,
+      .el-sub-menu__title {
+        @include transparent;
+        @include active;
+
+        i,
+        svg {
+          @include transparent;
+        }
+      }
+    }
+
+    .logo-container-vertical,
+    .logo-container-comprehensive,
+    .logo-container-float {
+      @include transparent;
+
+      .logo .svg-icon,
+      .title {
+        @include transparent;
+      }
+    }
+  }
+
+  .vab-column-bar-container {
+    &.el-scrollbar {
+      .logo-container-column {
+        .logo {
+          @include container;
+
+          background: #034291 !important;
+
+          .svg-icon {
+            @include transparent;
+          }
+        }
+      }
+
+      .el-tabs {
+        .el-tabs__nav-wrap.is-left {
+          @include container;
+        }
+
+        .el-tabs__nav,
+        .el-tabs__item {
+          @include transparent;
+
+          &.is-active {
+            color: $base-color-white !important;
+            background-color: rgb(0, 0, 0, 30%) !important;
+          }
+        }
+      }
+
+      &.vab-column-bar-container-card {
+        .el-tabs {
+          .el-tabs__item {
+            &.is-active {
+              background: transparent !important;
+
+              .vab-column-grid {
+                background-color: rgb(0, 0, 0, 30%) !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

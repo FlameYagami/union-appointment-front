@@ -1,0 +1,43 @@
+@use '@/assets/styles/main.scss' as *;
+
+.optimize-pagination--not-total {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+
+  & > p {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-top: 10px;
+
+    & > span {
+      margin: 0 5px;
+    }
+  }
+
+  .el-pager {
+    li {
+      &:not(.is-active) {
+        display: none;
+      }
+
+      &.is-active {
+        font-weight: 500;
+        color: var(--el-text-color-regular) !important;
+        background-color: #fff !important;
+        pointer-events: none;
+
+        &::before {
+          content: '第';
+          margin-right: 5px;
+        }
+
+        &::after {
+          content: '页';
+          margin-left: 5px;
+        }
+      }
+    }
+  }
+}

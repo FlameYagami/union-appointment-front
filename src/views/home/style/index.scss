@@ -1,0 +1,75 @@
+@use '@/assets/styles/main.scss' as *;
+
+.admin-home {
+  $grid-cell-gap: #{$base-gap-md};
+  $grid-border-radius: #{$base-border-radius-md};
+  // overflow-x: hidden;
+  // overflow-y: auto;
+  display: grid;
+  height: 100%;
+  font-size: $base-font-size-md;
+  // grid-template-rows: auto;
+  grid-gap: 10px;
+  grid-template: 200px 320px 450px / 5fr 3fr;
+  grid-template-areas:
+"msg-notice msg-notice"
+"system-notice system-notice";
+
+  .admin-home__cell {
+    background: linear-gradient(0deg, #FFF, #EFF8FE);
+    border-radius: $grid-border-radius;
+    overflow: hidden;
+
+    .admin-home__cell-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: $grid-cell-gap;
+      user-select: none;
+
+      .admin-home__cell-title {
+        height: 18px;
+        font-size: $base-font-size-lg;
+        font-weight: bold;
+        line-height: 18px;
+
+        :deep(.el-badge__content) {
+          right: -2px;
+        }
+      }
+
+      .admin-home__cell-toolbar {
+        display: flex;
+
+        a {
+          // color: $base-color-text-placeholder;
+          color: $base-color-text-regular;
+
+          &:hover{
+            color: $base-color-text-primary;
+          }
+        }
+
+        .el-form-item {
+          width: 230px;
+          margin: 0;
+        }
+      }
+    }
+
+    .admin-home__cell-content {
+      height: calc(100% - 50px);
+      padding: 0 $grid-cell-gap $grid-cell-gap;
+    }
+
+    &.msg-notice {
+      grid-area: msg-notice;
+      user-select: none;
+    }
+
+    &.system-notice {
+      background: #FFF;
+      grid-area: system-notice;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+@use '@/assets/styles/main.scss' as *;
+
+.data-viz {
+  display: grid;
+  gap: 4px $base-gap-lg;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+  .data-viz-item {
+    display: inline-flex;
+    line-height: 24px;
+
+    .data-viz-item__label {
+      position: relative;
+      width: var(--data-viz-item-label-width, unset);
+      font-weight: 600;
+      color: $base-color-text-regular;
+      text-align: end;
+      padding-right: 10px;
+      white-space: nowrap;
+
+      &::after {
+        position: absolute;
+        right: 0;
+        width: 10px;
+        padding: 0 4px 0 2px;
+        box-sizing: border-box;
+        content: ':';
+      }
+    }
+
+    .data-viz-item__content {
+      display: flex;
+      align-items: center;
+      line-height: 1.5;
+      color: $base-color-text-primary;
+    }
+
+    /* 让grid容器子元素 单独占一行 */
+    &.alone-row {
+      grid-column: 1 / -1;
+    }
+  }
+
+  // .data-viz-item {
+  //   @include test-bg(red);
+  //
+  //   .data-viz-item__label {
+  //     @include test-bg(blue);
+  //   }
+  //   .data-viz-item__content {
+  //     @include test-bg(purple);
+  //   }
+  // }
+}

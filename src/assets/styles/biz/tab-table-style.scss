@@ -1,0 +1,55 @@
+@use '@/assets/styles/main.scss' as *;
+
+@mixin tab-table-style {
+  .app-container__content {
+    position: relative;
+    overflow: hidden;
+
+    .table-toolbar {
+      position: absolute;
+      top: $base-gap-sm;
+      right: 0;
+      z-index: 1;
+      width: max-content;
+      height: unset;
+      padding: 0 var(--app-container-gap);
+      gap: $base-gap-xxl;
+    }
+  }
+
+  :deep(.el-tabs) {
+    height: 100%;
+    background-color: #fff;
+
+    .el-tabs__header {
+      padding-top: $base-gap-sm;
+
+      /* 确保只有一个tab时样式正常显示 */
+      .el-tabs__nav-wrap {
+        padding: 0 $base-gap-md;
+
+        .el-tabs__active-bar {
+          &:has(+ .el-tabs__item:last-child) {
+            transform: unset !important;
+          }
+        }
+      }
+    }
+
+    .el-tabs__content {
+      height: calc(100% - var(--el-tabs-header-height) - #{$base-gap-sm} - var(--ct-el-tabs-header-gap-bottom));
+      padding: 0 var(--app-container-gap) var(--app-container-gap);
+
+      .el-tab-pane {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .el-table {
+        max-height: calc(100% - $pagination-height);
+      }
+    }
+  }
+}
