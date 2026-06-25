@@ -1,0 +1,70 @@
+<template>
+  <InfoContainer :back-to="{name: '{{config.pageComName}}'}">
+    {{#if config.isInfo}}
+    {{else}}
+      <template #header-toolbar-buttons>
+        <ct-button type="primary" @click="submit" v-hasPermi="[{{{config.submitPermissions}}}]">提交</ct-button>
+      </template>
+    {{/if}}
+    <template #content>
+      <{{comNameFirstCamelCase}} ref="{{comNameCamelCase}}Ref" {{#if config.isAdd}}is-add{{else if config.isEdit}}is-edit{{else if config.isInfo}}is-info{{/if}}/>
+    </template>
+  </InfoContainer>
+</template>
+
+<script setup>
+  {{{comImport}}}
+  {{{config.apiImport}}}
+
+  {{#if config.isInfo}}
+  {{else}}
+  import { $modal } from '@/plugin/modal.js';
+
+  import useTabsStore from '@/store/modules/tabs.js';
+  {{/if}}
+    defineOptions({ name: '{{config.vueComponentName}}' });
+  {{#if config.isInfo}}
+  {{else}}
+    const { delVisitedRoute } = useTabsStore();
+  {{/if}}
+
+  const route = useRoute();
+  const {{comNameCamelCase}}Ref = ref(null);
+
+
+  {{#if config.isInfo}}
+  {{else}}
+    async function submit () {
+        const {data} = await unref({{comNameCamelCase}}Ref)?.validate();
+        if(!data) return;
+        try {
+          {{#if config.isAdd}}
+          await {{config.apiNameMap.add}}(data);
+          $modal.msgSuccess('新增成功');
+        {{/if}}
+        {{#if config.isEdit}}
+          await {{config.apiNameMap.edit}}(data)
+          $modal.msgSuccess('修改成功');
+        {{/if}}
+        delVisitedRoute({ to: { name: "{{config.pageComName}}" } });
+        }
+        catch(error) {
+          console.error(error)
+        }
+    }
+  {{/if}}
+
+  {{!-- 不是新增则需要调用调用详情接口 --}}
+  {{#if config.isAdd}}
+  {{else}}
+    async function getDetails () {
+      const {data} = await {{config.apiNameMap.detail}}(route.query.id);
+      unref({{comNameCamelCase}}Ref)?.echoData(data)
+    }
+
+    onMounted(() => {
+      getDetails();
+    });
+  {{/if}}
+
+</script>

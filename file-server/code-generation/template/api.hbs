@@ -1,0 +1,48 @@
+{{#if false}}
+  <script>
+{{/if}}
+import request from '@/utils/network/request.js';
+
+{{#each api}}
+  /**
+   * {{this.apiComment}}
+   * @permissions {{this.permissions}}
+    {{#each this.reqParams}}
+     * @param {{formatParam this (getParamKey ../paramIn) ../reqParams}}
+    {{/each}}
+   * @returns {*}
+   */
+  export function {{this.fnName}}(
+    {{~#if (hasParam this.reqParams)}}
+    {{!-- 是否只有一个参数 --}}
+      {{~#if (arrayOnlyOne this.reqParams)}}
+        {{~readArray this.reqParams 0 "name"}}
+      {{~else}}
+        {{~getParamKey this.paramIn}}
+      {{~/if}}
+    {{~/if~}}
+  ) {
+  return request({
+    url: "{{getUrl this.url}}",
+    {{#if (hasParam this.reqParams)}}
+      method: "{{this.method}}",
+      {{!-- 是否只有一个参数 --}}
+      {{#if (arrayOnlyOne this.reqParams)}}
+        {{getParamKey this.paramIn}}:
+        {{~#if (isEqual this.paramIn "query")}}
+          { {{readArray this.reqParams 0 "name"}} }
+        {{else}}
+          {{~readArray this.reqParams 0 "name"}}
+        {{/if}}
+      {{else}}
+        {{getParamKey this.paramIn}}
+      {{/if}}
+    {{else}}
+      method: "{{this.method}}"
+    {{/if}}
+  })
+  }
+{{/each}}
+{{#if false}}
+  </script>
+{{/if}}

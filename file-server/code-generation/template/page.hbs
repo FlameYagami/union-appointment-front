@@ -1,0 +1,365 @@
+<template>
+  <div class="app-container">
+    <query-form :form-model="queryParams" v-show="showSearch" @query-handler="handleQuery">
+      {{#each queryForm}}
+      {{!-- 文本框 --}}
+        {{#if (isEqual 'input' this.formType)}}
+          <el-form-item label="{{this.label}}" prop="{{this.field}}">
+            <el-input
+              v-model.trim="queryParams.{{this.field}}"
+              placeholder="请输入{{this.label}}"
+              clearable
+              @keyup.enter="handleQuery"
+            ></el-input>
+          </el-form-item>
+        {{/if}}
+        {{!-- 数字框 --}}
+        {{#if (isEqual 'number' this.formType)}}
+          <el-form-item label="{{this.label}}" prop="{{this.field}}">
+            <ct-input-number
+              v-model="queryParams.{{this.field}}"
+              placeholder="请输入{{this.label}}"
+              :min="0"
+              :max="100"
+              :step="1"
+            ></ct-input-number>
+          </el-form-item>
+        {{/if}}
+        {{!-- 选择器 --}}
+        {{#if (isEqual 'select' this.formType)}}
+          <el-form-item label="{{this.label}}" prop="{{this.field}}">
+            <el-select
+              v-model="queryParams.{{this.field}}"
+              placeholder="请选择{{this.label}}"
+              clearable
+              filterable
+            >
+              <el-option
+                v-for="item in {{this.dictCode}}"
+                :value="item.value"
+                :label="item.label"
+                :key="item.value"
+              ></el-option>
+            </el-select>
+          </el-form-item>
+        {{/if}}
+        {{!-- 时间段选择器 --}}
+        {{#if (isEqual 'daterange' this.formType)}}
+          <el-form-item label="{{this.label}}" prop="{{this.field}}">
+            <DateRangePicker
+              v-model:start-time="queryParams.{{this.field}}"
+              v-model:end-time="queryParams.{{this.field2}}"
+            ></DateRangePicker>
+          </el-form-item>
+        {{/if}}
+      {{/each}}
+    </query-form>
+
+    <div class="app-container__content">
+        <table-toolbar v-model:show-search="showSearch" v-model:columns="columns" @queryTable="getList">
+          <template #toolbar-start>
+            {{#each config.toolbar}}
+              {{#if (isEqual 'add' this.type)}}
+                <ct-button
+                  type="primary"
+                  plain
+                  icon="Plus"
+                  @click="handleAdd"
+                  {{#if (hasVal this.permissions)}}
+                  v-hasPermi="[{{{arrayJoin this.permissions ',' false}}}]"
+                  {{/if}}
+                >新增
+                </ct-button>
+              {{/if}}
+              {{#if (isEqual 'edit' this.type)}}
+                <ct-button
+                  type="success"
+                  plain
+                  icon="Edit"
+                  @click="handleEdit"
+                  {{#if (hasVal this.permissions)}}
+                  v-hasPermi="[{{{arrayJoin this.permissions ',' false}}}]"
+                  {{/if}}
+                >修改
+                </ct-button>
+              {{/if}}
+              {{#if (isEqual 'delete' this.type)}}
+                <ct-button
+                  type="danger"
+                  plain
+                  icon="Delete"
+                  @click="handleDelete"
+                  {{#if (hasVal this.permissions)}}
+                  v-hasPermi="[{{{arrayJoin this.permissions ',' false}}}]"
+                  :disabled="!selectedRows.length"
+                  {{/if}}
+                >删除
+                </ct-button>
+              {{/if}}
+              {{#if (isEqual 'export' this.type)}}
+                <ct-button
+                  type="warning"
+                  plain
+                  icon="Download"
+                  @click="handleExport"
+                  {{#if (hasVal this.permissions)}}
+                  v-hasPermi="[{{{arrayJoin this.permissions ',' false}}}]"
+                  {{/if}}
+                >导出
+                </ct-button>
+              {{/if}}
+            {{/each}}
+          </template>
+        </table-toolbar>
+
+        <custom-table
+          v-loading="loading"
+          :data="dataList"
+          :columns="columns"
+          :query-params="queryParams"
+          {{#if config.selection}}
+          v-model:selected-rows="selectedRows"
+            {{#if config.multiple}}
+            {{else}}
+          :multiple="false"
+            {{/if}}
+          {{/if}}
+        >
+          {{#if (arrayIncludes columns "field" "dataStatus") }}
+            <template #dataStatus="{row}">
+              <EasySwitch
+                v-model="row.dataStatus"
+                active-value="1"
+                inactive-value="0"
+                :inactive-tip="`是否确认禁用${row.name}`"
+                :active-tip="`是否确认启用${row.name}`"
+                :query-api="{{config.apiNameMap.status}}"
+                :query-param="{id: row.id, dataStatus: row.dataStatus}"
+              ></EasySwitch>
+            </template>
+          {{/if}}
+          <template #operate-col="{row}">
+            {{#each config.operation}}
+              {{#if (isEqual 'add' this.type)}}
+                <ct-table-operate-button
+                  text="新增"
+                  icon="Plus"
+                  @click="handleAdd({row})"
+                  {{#if (hasVal this.permissions)}}
+                  v-hasPermi="[{{{arrayJoin this.permissions ',' false}}}]"
+                  {{/if}}
+                />
+              {{/if}}
+              {{#if (isEqual 'edit' this.type)}}
+                <ct-table-operate-button
+                  text="修改"
+                  icon="Edit"
+                  @click="handleUpdate(row)"
+                  {{#if (hasVal this.permissions)}}
+                  v-hasPermi="[{{{arrayJoin this.permissions ',' false}}}]"
+                  {{/if}}
+                />
+              {{/if}}
+              {{#if (isEqual 'delete' this.type)}}
+                <ct-table-operate-button
+                  text="删除"
+                  icon="Delete"
+                  @click="handleDelete(row)"
+                  {{#if (hasVal this.permissions)}}
+                  v-hasPermi="[{{{arrayJoin this.permissions ',' false}}}]"
+                  {{/if}}
+                />
+              {{/if}}
+            {{/each}}
+          </template>
+        </custom-table>
+
+        <pagination
+          v-show="total > 0"
+          :total="total"
+          v-model:page="queryParams.pageNum"
+          v-model:limit="queryParams.pageSize"
+          @pagination="getList"
+        ></pagination>
+    </div>
+  </div>
+</template>
+
+<script setup>
+  import { useCustomTable } from '@/hooks/useCustomTable/index.js';
+  import { $modal } from '@/plugin/modal.js';
+  {{{config.apiImport}}}
+  {{#if (arrayIncludes columns "field" "dataStatus") }}
+  {{/if}}
+  {{#if info.isInfoPopup}}
+    import { useCustomDialog } from '@/hooks/useCustomDialog/index.js';
+      {{{info.comImport}}}
+  {{/if}}
+
+  {{#if config.hasToolbarExportBtn}}
+    import { $download } from '@/plugin/download.js';
+  {{/if}}
+  {{#if config.hasDict}}
+    import { useDict } from '@/utils/dict/index.js';
+  {{/if}}
+
+  defineOptions({ name: '{{config.vueComponentName}}' });
+
+  {{#if config.hasDict}}
+    const { {{arrayJoin dictCodes null null}} } = useDict({{{arrayJoin dictCodes null true}}});
+  {{/if}}
+
+  {{#if info.isInfoPage}}
+    const router = useRouter();
+  {{/if}}
+    const route = useRoute();
+  {{#if config.selection}}
+    const selectedRows = ref([]);
+  {{/if}}
+
+    {{!-- 弹窗使用的钩子 --}}
+  {{#if info.isInfoPopup}}
+    const { open, contentRef: {{info.comNameCamelCase}}Ref } = useCustomDialog({
+      content: (contentRef) => h({{info.comNameFirstCamelCase}}, { ref: (el) => (contentRef.value = el) })
+    });
+  {{/if}}
+
+  const queryParams = ref({
+      pageNum: 1,
+      pageSize: 10,
+      {{{getQueryParams queryForm}}}
+  });
+
+  const { columns, dataList, loading, total,showSearch, getList } = useCustomTable({
+    columns: [
+      {{{getColumns columns}}}
+    ],
+    queryParams,
+    apiGetList: {{config.apiNameMap.getList}}
+  });
+
+  /** 搜索按钮操作 */
+  function handleQuery () {
+    queryParams.value.pageNum = 1;
+    getList();
+  }
+
+  {{#if (isOr config.hasToolbarAddBtn config.hasOperationAddBtn)}}
+    /** 新增操作按钮 **/
+    function handleAdd () {
+      {{#if info.isInfoPage}}
+        router.push({ name: "{{info.routeNameAdd}}" });
+      {{else if info.isInfoPopup}}
+        open({
+          title: '新增',
+          confirm: async (done) => {
+             const data = {{info.comNameCamelCase}}Ref.value?.validate();
+             if(!data) return;
+             try {
+               await {{config.apiNameMap.add}}(data)
+               await getList()
+               $modal.msgSuccess('新增成功');
+               done();
+             }
+             catch(error) {
+               console.error(error);
+             }
+          }
+        });
+      {{/if}}
+    }
+  {{/if}}
+
+  {{#if config.hasOperationEditBtn}}
+    /** 修改操作按钮 **/
+    function handleUpdate (row) {
+      {{#if info.isInfoPage}}
+        router.push({ name: "{{info.routeNameEdit}}", query: { id: row.id } });
+      {{else if info.isInfoPopup}}
+        open({
+          title: '修改',
+          loadData: getDetails(row.id),
+          confirm: async (done) => {
+            const data = {{info.comNameCamelCase}}Ref.value?.validate();
+            if(!data) return;
+            try {
+              await {{config.apiNameMap.edit}}(data)
+              await getList()
+              $modal.msgSuccess('修改成功');
+              done();
+            }
+            catch(error) {
+              console.error(error);
+            }
+          }
+        });
+      {{/if}}
+    }
+  {{/if}}
+
+  /** 查看详情 **/
+  function handleView ({ row }) {
+    {{#if info.isInfoPage}}
+      router.push({ name: "{{info.routeNameInfo}}", query: { id: row.id } });
+    {{else if info.isInfoPopup}}
+      open({
+        title: '查看',
+        loadData: getDetails(row.id),
+        hideConfirm: true
+      });
+    {{/if}}
+  }
+
+
+  {{#if (isOr 'delete' config.hasToolbarDeleteBtn config.hasOperationDeleteBtn)}}
+    /** 删除按钮操作 */
+    function handleDelete (row) {
+      {{#if config.hasToolbarDeleteBtn}}
+        const ids = !!row?.id ? [row.id] : selectedRows.value.map((item) => item.id);
+        $modal.confirm('是否确认删除所选的数据？')
+          .then(() => {{config.apiNameMap.delete}}(ids))
+      {{else}}
+        $modal.confirm(`是否确认删除[${row.name}]的数据？`)
+          .then(() => {{config.apiNameMap.delete}}(row.id))
+      {{/if}}
+        .then(() => {
+            getList();
+            $modal.msgSuccess('删除成功');
+        })
+        .catch((err) => {
+          console.error(err)
+        });
+    }
+    {{/if}}
+
+    {{#if config.hasToolbarExportBtn}}
+    /** 导出按钮操作 */
+    function handleExport () {
+      const filename = route.meta.title;
+      $modal
+        .confirm(`是否确认导出[${filename}]表格?`)
+        .then(() => {
+        $download.file('{{config.apiNameMap.export}}', unref(queryParams.value), `${filename}_{DATETIME}.xlsx`);
+      })
+      .catch((err) => {
+        console.error(err);
+      });
+
+    }
+  {{/if}}
+
+  {{!-- 弹窗详情时获取详情数据的方法 --}}
+  {{#if info.isInfoPopup}}
+    /** 获取详情页详情数据 **/
+    async function getDetails (id) {
+      const {data} = await {{config.apiNameMap.detail}}(id);
+      {{info.comNameCamelCase}}Ref.value?.echoData(data)
+    }
+  {{/if}}
+
+</script>
+
+{{#hasScss}}
+  <style scoped lang="scss"></style>
+{{/hasScss}}
+
