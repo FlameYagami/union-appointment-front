@@ -5,9 +5,9 @@ import moment from 'moment';
 import CharIndexMapper from '../src/lib/chartMapper.js';
 
 /** AES 密钥 每次新建项目都要与后台同步 */
-const AES_KEY = 'cryptoAES@2022Az';
+const AES_KEY = 'JgWusXvC5fbofEac';
 /** AES 初始化向量 每次新建项目都要与后台同步*/
-const AES_IV = '9848918136515123';
+const AES_IV = 'E5qyLpVMwTF2nzw4';
 /** 输出文件路径 */
 const OUT_PATH = 'src/auth.config.js';
 
